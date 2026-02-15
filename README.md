@@ -69,7 +69,7 @@ b- npm install
 
     Replace YOUR_PASSWORD with your MySQL password  -> IMPORTANT
 
-c- Run Prisma migrations- This will create all required tables: "npx prisma migrate deploy"
+c- Run Prisma migrations- This will create all required tables: npx prisma migrate deploy
 
 d- Start backend server: npm run dev
 
