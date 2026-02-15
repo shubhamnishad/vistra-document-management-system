@@ -3,7 +3,7 @@ import api from "@/services/api";
 
 interface CreateDocumentPayload {
   name: string;
-  folderId: number;
+  folderId?: number;
   fileType?: string;
   fileSize?: number;
 }

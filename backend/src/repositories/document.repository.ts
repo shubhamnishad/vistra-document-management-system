@@ -4,7 +4,7 @@ export const createDocument = async (data: {
   name: string;
   fileSize?: number;
   fileType?: string;
-  folderId: number;
+  folderId?: number | null;
 }) => {
   return prisma.document.create({
     data,

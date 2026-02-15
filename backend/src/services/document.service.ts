@@ -1,20 +1,21 @@
 import * as documentRepository from "../repositories/document.repository";
 import { CreateDocumentDTO } from "../types/document.types";
-import { AppError } from "../utils/appError";
 import { validateFolderExists } from "../utils/validateFolder";
 
 export const createDocumentService = async (data: CreateDocumentDTO) => {
   const { name, folderId, fileSize, fileType } = data;
 
-  if (!name || !folderId) {
-    throw new AppError("Document name and folderId are required", 400);
+  if (!name) {
+    throw new Error("Document name is required");
   }
 
-  await validateFolderExists(folderId);
+  if (folderId) {
+    await validateFolderExists(folderId);
+  }
 
   return documentRepository.createDocument({
     name,
-    folderId,
+    folderId: folderId ?? null,
     fileSize,
     fileType,
   });

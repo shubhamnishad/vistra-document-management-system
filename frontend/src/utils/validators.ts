@@ -43,9 +43,8 @@ export const validateDocumentName = (value: string): string | undefined => {
 };
 
 export const validateFolderSelection = (
-  value: number | "",
+  _value: number | "",
 ): string | undefined => {
-  if (!value) return "Please select a folder.";
   return undefined;
 };
 

@@ -3,6 +3,6 @@ export interface Document {
   name: string;
   fileSize?: number;
   fileType?: string;
-  folderId: number;
+  folderId?: number | null;
   createdAt: string;
 }

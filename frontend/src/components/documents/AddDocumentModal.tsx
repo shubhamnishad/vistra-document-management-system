@@ -14,7 +14,6 @@ import { Folder } from "@/types/folder.types";
 
 import {
   validateDocumentName,
-  validateFolderSelection,
   validateDocumentFileSize,
 } from "@/utils/validators";
 
@@ -33,18 +32,15 @@ export default function AddDocumentModal({ onClose }: Props) {
 
   const { errors, validateField, validateForm, hasErrors } = useFormValidation({
     name: validateDocumentName,
-    folderId: validateFolderSelection,
     fileSize: validateDocumentFileSize,
   });
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
     if (isPending) return;
 
     const validationErrors = validateForm({
       name,
-      folderId,
       fileSize,
     });
 
@@ -52,7 +48,7 @@ export default function AddDocumentModal({ onClose }: Props) {
 
     mutate({
       name: name.trim(),
-      folderId: Number(folderId),
+      folderId: folderId === "" ? undefined : Number(folderId),
       fileType: fileType.trim() || undefined,
       fileSize: Number(fileSize),
     });
@@ -76,16 +72,14 @@ export default function AddDocumentModal({ onClose }: Props) {
         />
 
         <FormSelect
-          label="Select Folder"
+          label="Select Folder (optional)"
           value={folderId}
-          error={errors.folderId}
           onChange={(e) => {
             const value = e.target.value ? Number(e.target.value) : "";
             setFolderId(value);
-            validateField("folderId", value);
           }}
         >
-          <option value="">Select Folder</option>
+          <option value="">No Folder (Root)</option>
           {folders?.map((folder: Folder) => (
             <option key={folder.id} value={folder.id}>
               {folder.name}

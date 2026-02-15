@@ -19,13 +19,13 @@ model Folder {
 }
 
 model Document {
-  id         Int      @id @default(autoincrement())
-  name       String
-  fileSize   Int?
-  fileType   String?
-  folderId   Int
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-
-  folder     Folder   @relation(fields: [folderId], references: [id])
+  id        Int      @id @default(autoincrement())
+  name      String
+  fileSize  Int?
+  fileType  String?
+  folderId  Int?    
+  folder    Folder?  @relation(fields: [folderId], references: [id])
+  createdAt DateTime @default(now())
 }
+
+
